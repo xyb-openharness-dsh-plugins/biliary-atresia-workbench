@@ -1,0 +1,17 @@
+{
+  "layoutMode": "business-first",
+  "description": "先天性胆道闭锁（BA）患儿家庭的本机优先工作台：Kasai 手术与随访节点、黄疸与大便颜色记录、生长与营养、门脉高压与移植评估准备",
+  "businessWidth": 0.65,
+  "slug": "biliary-atresia-workbench",
+  "targetUsers": "患儿家长（代记主体）",
+  "title": "先天性胆道闭锁（BA）患儿家庭工作台",
+  "repository": "https://github.com/xyb-openharness-dsh-plugins/biliary-atresia-workbench",
+  "packageName": "@xyb-community/biliary-atresia-workbench",
+  "scenario": "记录大便颜色与黄疸、生长与喂养、术后随访节点，复诊前一页整理",
+  "completion": "复诊时能说清大便颜色变化、生长曲线与随访节点完成情况",
+  "coreFlow": [
+    "看板看术后随访节点与今日要记",
+    "记录一次大便颜色/喂养/体重",
+    "复诊前生成整理页"
+  ]
+}
