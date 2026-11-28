@@ -1,4 +1,4 @@
-/* 小黄宝 AtrePal · 疾病概要数据（唯一源）
+/* 小胆宝 BaPal · 疾病概要数据（唯一源）
  * 规范：docs/36-DISEASE-PRIMER.md；本项目实例说明见 docs/DISEASE-PRIMER.md、research/PRIMER-DRAFT.md。
  * 四段 id 固定：definition / evidence / landscape / trend。
  * landscape 段除 exit 外**必须有 points 数组**，且数组内含排序口径句与固定出口句（闸门 L13 只扫 intro/points/groups）。
@@ -6,7 +6,7 @@
  * 全部事实来自 research/SOURCES-LEDGER.md 的 S01–S08；未取得原件的行明确写"未取得原件"。
  */
 window.DISEASE_PRIMER = {
-  brand: '小黄宝 AtrePal',
+  brand: '小胆宝 BaPal',
   name: '先天性胆道闭锁',
   en: 'Biliary Atresia（CBA / BA）',
   updated: '2026-11-25',

@@ -1,8 +1,19 @@
-# 先天性胆道闭锁（BA）患儿家庭工作台
+# 小胆宝 BaPal · 先天性胆道闭锁（BA）患儿家庭工作台
 
-先天性胆道闭锁（BA）患儿家庭的本机优先工作台：Kasai 手术与随访节点、黄疸与大便颜色记录、生长与营养、门脉高压与移植评估准备
+> 罕见病 R3 #16 · Issue #142 续建 ｜ `API_PREFIX = 'biliary-atresia'` ｜ `PLUGIN_ID = 'biliary-atresia-main'` ｜ `DB_FILE = 'biliary_atresia_workbench.sqlite'`
 
-这是接入骨架，尚未实现真实业务。初始化后先将 [项目设计提示词](docs/DESIGN-PROMPT.md) 交给当前Agent；它应展示实际路径并以已有用户/场景/流程素材对齐设计者、研究与取舍原则。癌种项目另有 [完整专用提示词](prompts/NEW-CANCER-WORKBENCH.md)。需求见 [BRIEF](docs/BRIEF.md)，规格见 [SPEC](docs/SPEC.md)，任务见 [TASKS](docs/TASKS.md)；先读 [AGENTS](AGENTS.md)。CLI输出交接与首问，实际对话由Agent接续。
+面向先天性胆道闭锁（Biliary Atresia，BA / CBA）患儿家长的本机优先个人健康工作台。坚持**家长代记视角**与**只并列呈现事实、不替代医生判断**的三层信息边界，覆盖：
+- **婴儿大便比色卡 1–7 号首屏预警与退黄化验两列并置**：左列记录家长对照 1–7 号婴儿大便比色卡的色号（1–3 号陶土白/灰白/浅米白预警，4–7 号黄色胆汁排泄便）与本机相册照片归档，右列抄录 **TBIL / DBIL / GGT / sBA** 退黄生化曲线，并置呈现、不写因果推断；
+- **葛西手术（Kasai HPE）日龄与术后胆管炎红旗记录**：以 Kasai 手术日为锚点派生手术日龄与术后天数，追踪术后发热（≥38.0℃）+ 大便颜色变浅/陶土便 + 黄疸波动的胆管炎急诊红旗与住院小结原文；
+- **术后激素阶梯、抗生素预防与利胆/维生素处方抄录**：原样抄录术后激素阶梯减量、预防性抗生素、熊去氧胆酸及脂溶性维生素 A/D/E/K 处方执行记录，不做剂量换算或加减药建议；
+- **门脉高压脾亢/静脉曲张筛查与 PELD 客观要素归集**：独立追踪超声脾脏肋下距离、门静脉流速、血小板（PLT）、胃镜食管胃底静脉曲张筛查原文，归集 PELD 核心客观要素（TBIL、INR、白蛋白 ALB、生长状态）与肝移植评估准备材料清单（只归集 `已有/待补`，不判断移植指征）；
+- **MCT 强化营养与生长发育 Z-score 拆组**：按卧位身长与站位身高拆分可比组，追踪高 MCT（中链甘油三酯）强化配方热卡摄入与身高/体重年龄别 Z-score（HAZ / WAZ）。
+
+## 原型与生产架构
+
+- **HTML 交互原型（G1/G2 遗产保留）**：双击 `prototypes/v0.1/index.html` 即可打开（`file://` 下无 `import`、无 `fetch`、无外链），保留既有大便颜色与黄疸分轨、生长与喂养双轨及随访节点精华。
+- **生产工作台规格（M3–M7）**：见 [开发规划 DEV-PLAN.md](docs/DEV-PLAN.md)、[需求 BRIEF.md](docs/BRIEF.md)、[规格 SPEC.md](docs/SPEC.md)、[场景 SCENARIOS.md](docs/SCENARIOS.md) 与 [数据契约 SCHEMA.md](docs/SCHEMA.md)；先读 [AGENTS.md](AGENTS.md)。
+- **核心数据规模**：25 张 SQLite 表（0 主观判断列）、9 大指标分组共 28 项指标（含 `INFANT_STOOL_CARD_GRADE`、`CHOLANGITIS_FLARE_GRADE`、`PORTAL_VARICES_RISK_GRADE` 3 项离散散点 `chartMode: 'dots'`），内置双患儿家长代记 Demo 画像：**张小宝**（4 个月 15 天 · 生后 52 天 Kasai 术后退黄冲刺期 · 张妈妈代记）与 **刘小玥**（5 岁 6 个月 · Kasai 术后 5 年自体肝长期随访与门脉高压/移植材料预备 · 刘爸爸代记）。
 
 ## 疾病概要
 
